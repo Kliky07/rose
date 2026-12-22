@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>عيد ميلاد سعيد - روز 🌹</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: #0A0A0A;
+            overflow-x: hidden;
+            font-family: 'Tajawal', 'Playfair Display', sans-serif;
+            min-height: 100vh;
+        }
+        
+        /* Optimized for mobile - hide custom cursor on touch devices */
+        @media (pointer: fine) {
+            .custom-cursor {
+                display: block;
+            }
+        }
+        
+        /* Animations */
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #F5E6E8, #D4AF37, #FF4D6D, #D4AF37);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 6s ease-in-out infinite;
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .glow-animation {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .scroll-indicator {
+            animation: bounce 1.5s infinite;
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        
+        /* Hide scrollbar on mobile but keep functionality */
+        @media (max-width: 768px) {
+            ::-webkit-scrollbar {
+                width: 2px;
+            }
+        }
+        
+        /* Particle canvas */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        /* Rose canvas */
+        #flowerCanvas {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 160%;
+            height: 160%;
+            max-width: none;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        
+        #flowerContainer:focus-visible {
+            outline: 2px solid #D4AF37;
+            outline-offset: 24px;
+            border-radius: 50%;
+        }
+        
+        /* Responsive text */
+        .responsive-heading {
+            font-size: clamp(3rem, 15vw, 10rem);
+        }
+        
+        /* Better touch feedback */
+        #flowerContainer {
+            touch-action: manipulation;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        
+        #flowerContainer:active {
+            transform: scale(0.98) !important;
+        }
+        
+        /* Glassmorphism effect that works on mobile */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 32px;
+        }
+        
+        /* Ensure tap targets are large enough */
+        button, [role="button"], .clickable {
+            min-height: 44px;
+            min-width: 44px;
+        }
+        
+        /* Prevent content shift on scroll */
+        html {
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+    
+    <!-- Main Content -->
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section id="hero" class="relative h-screen flex flex-col items-center justify-center overflow-hidden px-4">
+            <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 77, 109, 0.08) 0%, transparent 70%);"></div>
+            
+            <div class="relative z-10 text-center w-full">
+                <p class="text-center text-[10px] sm:text-sm tracking-[0.4em] mb-4 md:mb-6" style="color: #D4AF37; opacity: 0.85;">
+                    ✦ عيد ميلاد سعيد ✦
+                </p>
+                
+                <div class="flex items-center justify-center gap-1 md:gap-3 flex-wrap">
+                    <span class="font-display inline-block leading-none font-black responsive-heading gradient-text">E</span>
+                    <span class="font-display inline-block leading-none font-black responsive-heading gradient-text">S</span>
+                    <span class="font-display inline-block leading-none font-black responsive-heading gradient-text">O</span>
+                    <span class="font-display inline-block leading-none font-black responsive-heading gradient-text">R</span>
+                </div>
+                
+                <p class="text-center mt-4 text-xs sm:text-sm tracking-[0.2em]" style="color: #F5E6E8; opacity: 0.6;">
+                    🌹 روز 🌹
+                </p>
+            </div>
+            
+            <div class="absolute bottom-8 flex flex-col items-center gap-2 z-10">
+                <span class="text-[10px] sm:text-xs tracking-[0.3em]" style="color: #D4AF37; opacity: 0.6;">اسحب للأسفل</span>
+                <div class="scroll-indicator">
+                    <svg class="w-5 h-5" style="color: #D4AF37;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Bloom Section (Interactive Flower) -->
+        <section id="bloom" class="relative min-h-screen flex flex-col items-center justify-center py-16 px-4 overflow-hidden">
+            <div class="absolute inset-0 pointer-events-none opacity-5" id="petalsBackground" style="background-image: url('https://media.base44.com/images/public/6a272e0abdb78d6e1135d132/2684b94b4_generated_414c3720.png'); background-size: cover; background-position: center; filter: blur(30px);"></div>
+            
+            <div class="relative z-10 text-center w-full max-w-xl mx-auto">
+                <p id="flowerHint" class="text-[10px] sm:text-xs tracking-[0.5em] mb-16 md:mb-20" style="color: #D4AF37; opacity: 0.7; transition: opacity 0.6s ease;">✦ اضغط على الوردة ✦</p>
+                
+                <!-- Interactive Flower -->
+                <div id="flowerContainer" role="button" tabindex="0" aria-label="اضغط لتتفتح الوردة" class="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 mx-auto cursor-pointer touch-manipulation" style="transition: transform 0.2s ease;">
+                    <div id="flowerGlow" class="absolute inset-0 rounded-full blur-2xl" style="background: radial-gradient(circle, rgba(255, 77, 109, 0.55), rgba(212, 175, 55, 0.25) 60%, transparent 75%);"></div>
+                    <canvas id="flowerCanvas" aria-hidden="true"></canvas>
+                </div>
+                
+                <!-- Revealed Message -->
+                <div id="revealedMessage" class="mt-20 sm:mt-24 w-full hidden">
+                    <div class="glass-card p-6 sm:p-8 md:p-10 text-center">
+                        <h3 class="font-display text-2xl sm:text-3xl md:text-4xl font-black mb-4" style="color: #D4AF37;">كل عام وأنتِ بخير</h3>
+                        <p class="text-base sm:text-lg md:text-xl leading-relaxed mb-4" style="color: #F5E6E8; opacity: 0.9;">
+                            احلى و اطلق من يكبر يا شيخه ولولولولولولو<br>
+                            لتس قووووو كبرت روز الافضل دائما و ابدا 🌹✨
+                        </p>
+                        <div class="flex justify-center mt-6">
+                            <svg class="w-8 h-8 sm:w-10 sm:h-10 heartbeat" style="color: #FF4D6D;" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="relative py-16 px-6 text-center">
+            <div class="w-24 sm:w-32 h-px mx-auto mb-6" style="background: linear-gradient(to right, transparent, #D4AF37, transparent);"></div>
+            <div class="inline-block heartbeat">
+                <svg class="w-5 h-5 fill-current" style="color: #FF4D6D;" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <p class="mt-4 text-[10px] sm:text-xs" style="color: #F5E6E8; opacity: 0.3;">🎂 عيد ميلاد سعيد روز 🎂</p>
+        </footer>
+    </main>
+
+    <script>
+        (function() {
+            // ============ Particle Canvas System ============
+            const canvas = document.getElementById('particleCanvas');
+            let ctx = canvas.getContext('2d');
+            let ambientParticles = [];
+            let burstParticles = [];
+            let animationId;
+            
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            function initAmbientParticles() {
+                const particleCount = Math.min(60, Math.floor(window.innerWidth / 20)); // Adaptive particle count
+                ambientParticles = [];
+                for (let i = 0; i < particleCount; i++) {
+                    ambientParticles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        size: Math.random() * 3 + 1.5,
+                        speedX: (Math.random() - 0.5) * 0.2,
+                        speedY: -Math.random() * 0.4 - 0.1,
+                        opacity: Math.random() * 0.4 + 0.2,
+                        color: Math.random() > 0.6 ? '#D4AF37' : '#FF4D6D'
+                    });
+                }
+            }
+            
+            function animateParticles() {
+                if (!ctx) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Ambient particles
+                ambientParticles.forEach(p => {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    p.opacity += (Math.random() - 0.5) * 0.01;
+                    p.opacity = Math.max(0.1, Math.min(0.55, p.opacity));
+                    
+                    if (p.y < -15) p.y = canvas.height + 15;
+                    if (p.x < -15) p.x = canvas.width + 15;
+                    if (p.x > canvas.width + 15) p.x = -15;
+                    
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.opacity;
+                    ctx.fill();
+                });
+                
+                // Burst particles with gravity for more dynamic effect
+                burstParticles = burstParticles.filter(p => p.life > 0);
+                burstParticles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.08;
+                    p.life -= 1.5;
+                    p.size *= 0.98;
+                    
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, Math.max(0.5, p.size), 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = Math.min(0.8, p.life / p.maxLife);
+                    ctx.fill();
+                });
+                
+                drawFallingPetals();
+                ctx.globalAlpha = 1;
+                animationId = requestAnimationFrame(animateParticles);
+            }
+            
+            // بتلات ورد تتساقط بهدوء
+            let fallingPetals = [];
+            function dropPetals(count) {
+                for (let i = 0; i < count; i++) {
+                    fallingPetals.push({
+                        x: Math.random() * canvas.width,
+                        y: -20 - Math.random() * canvas.height * 0.6,
+                        size: Math.random() * 8 + 8,
+                        vy: Math.random() * 1 + 1,
+                        phase: Math.random() * 6.28,
+                        spin: Math.random() * 6.28,
+                        color: ['#FF4D6D', '#C81E45', '#FF8FA3'][i % 3]
+                    });
+                }
+            }
+            
+            function drawFallingPetals() {
+                fallingPetals = fallingPetals.filter(p => p.y < canvas.height + 30);
+                ctx.globalAlpha = 0.9;
+                fallingPetals.forEach(p => {
+                    p.y += p.vy;
+                    p.phase += 0.025;
+                    p.spin += 0.015;
+                    ctx.save();
+                    ctx.translate(p.x + Math.sin(p.phase) * 28, p.y);
+                    ctx.rotate(p.spin);
+                    ctx.scale(1, 0.45 + 0.4 * Math.abs(Math.cos(p.phase)));
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.moveTo(0, p.size);
+                    ctx.bezierCurveTo(-p.size * 1.3, 0, -p.size * 0.7, -p.size, 0, -p.size * 0.75);
+                    ctx.bezierCurveTo(p.size * 0.7, -p.size, p.size * 1.3, 0, 0, p.size);
+                    ctx.fill();
+                    ctx.restore();
+                });
+            }
+            
+            function triggerParticleBurst(cx, cy) {
+                const colors = ['#D4AF37', '#FF4D6D', '#F5E6E8', '#FFD700', '#FF69B4', '#FFC0CB', '#FFA07A'];
+                const particleCount = Math.min(250, window.innerWidth * 0.3);
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 9 + 3;
+                    burstParticles.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed * (Math.random() * 0.8 + 0.6),
+                        vy: Math.sin(angle) * speed * (Math.random() * 0.8 + 0.6) - 2,
+                        size: Math.random() * 6 + 2,
+                        life: Math.random() * 70 + 50,
+                        maxLife: 120,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+            }
+            
+            // ============ Interactive Rose ============
+            const flowerCanvas = document.getElementById('flowerCanvas');
+            const flowerGlow = document.getElementById('flowerGlow');
+            const flowerHint = document.getElementById('flowerHint');
+            const revealedMessage = document.getElementById('revealedMessage');
+            const flowerContainer = document.getElementById('flowerContainer');
+            const fctx = flowerCanvas.getContext('2d');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            
+            // طبقات الوردة من الخارج للداخل: العدد، نصف القطر وهي مفتوحة، نصف القطر وهي برعم، الألوان
+            const LAYERS = [
+                { n: 5, open: 1.00, bud: 0.37, c: ['#4d0418', '#b3143a', '#ee4a6c'] },
+                { n: 5, open: 0.87, bud: 0.36, c: ['#480418', '#a91236', '#e64164'] },
+                { n: 5, open: 0.73, bud: 0.34, c: ['#430316', '#9e1032', '#dd395b'] },
+                { n: 5, open: 0.59, bud: 0.31, c: ['#3d0213', '#930e2d', '#d43253'] },
+                { n: 4, open: 0.46, bud: 0.27, c: ['#360111', '#870c28', '#ca2b4b'] },
+                { n: 3, open: 0.33, bud: 0.22, c: ['#30000f', '#7b0a23', '#bf2543'] },
+                { n: 3, open: 0.21, bud: 0.16, c: ['#28000c', '#6e081e', '#b31f3b'] }
+            ];
+            const SQUEEZE = 280, STAGGER = 170, UNFOLD = 1700;
+            const TOTAL = SQUEEZE + STAGGER * (LAYERS.length - 1) + UNFOLD;
+            
+            let sprites = [], leafSprite, fSize = 0, fRadius = 0, fDpr = 1;
+            let openedAt = 0, bloomed = false, flowerVisible = true;
+            
+            function petalPath(c) {
+                c.beginPath();
+                c.moveTo(0, 0);
+                c.bezierCurveTo(-0.36, -0.08, -0.72, -0.42, -0.60, -0.74);
+                c.bezierCurveTo(-0.50, -0.95, -0.20, -0.95, 0.03, -1.02);
+                c.bezierCurveTo(0.24, -0.94, 0.52, -0.93, 0.61, -0.72);
+                c.bezierCurveTo(0.71, -0.40, 0.36, -0.08, 0, 0);
+                c.closePath();
+            }
+            
+            // كل بتلة تُرسم مرة واحدة كصورة، ثم تُحرّك فقط (خفيف على الجوال)
+            function makeSprite(radius, draw) {
+                const s = Math.max(8, Math.ceil(radius * 1.6));
+                const cv = document.createElement('canvas');
+                cv.width = cv.height = s;
+                const c = cv.getContext('2d');
+                c.translate(s / 2, s * 0.86);
+                c.scale(radius, radius);
+                draw(c, radius);
+                return { cv, k: s / radius };
+            }
+            
+            function drawPetal(colors) {
+                return (c, r) => {
+                    c.save();
+                    c.shadowColor = 'rgba(30, 0, 10, 0.65)';
+                    c.shadowBlur = r * 0.09;
+                    const g = c.createRadialGradient(0, 0, 0.05, 0, 0, 1.02);
+                    g.addColorStop(0, colors[0]);
+                    g.addColorStop(0.5, colors[1]);
+                    g.addColorStop(1, colors[2]);
+                    c.fillStyle = g;
+                    petalPath(c);
+                    c.fill();
+                    c.restore();
+                    
+                    c.save();
+                    petalPath(c);
+                    c.clip();
+                    // ظل خفيف على جانب، وعروق ناعمة
+                    const side = c.createLinearGradient(-0.6, 0, 0.6, 0);
+                    side.addColorStop(0, 'rgba(50, 0, 18, 0.45)');
+                    side.addColorStop(0.45, 'rgba(50, 0, 18, 0)');
+                    side.addColorStop(1, 'rgba(255, 190, 200, 0.16)');
+                    c.fillStyle = side;
+                    c.fillRect(-1, -1.1, 2, 1.2);
+                    c.strokeStyle = 'rgba(70, 0, 25, 0.16)';
+                    c.lineWidth = 0.012;
+                    for (let i = -2; i <= 2; i++) {
+                        c.beginPath();
+                        c.moveTo(0, -0.1);
+                        c.quadraticCurveTo(i * 0.17, -0.45, i * 0.19, -0.86);
+                        c.stroke();
+                    }
+                    // حافة البتلة الملتفّة
+                    c.lineJoin = 'round';
+                    const rim = c.createLinearGradient(0, -1, 0, -0.35);
+                    rim.addColorStop(0, 'rgba(255, 170, 186, 0.7)');
+                    rim.addColorStop(1, 'rgba(255, 205, 214, 0)');
+                    c.strokeStyle = rim;
+                    c.lineWidth = 0.05;
+                    petalPath(c);
+                    c.stroke();
+                    c.restore();
+                };
+            }
+            
+            function drawLeaf(c) {
+                const g = c.createLinearGradient(0, 0, 0, -1);
+                g.addColorStop(0, '#0f3320');
+                g.addColorStop(1, '#3f8a55');
+                c.fillStyle = g;
+                c.beginPath();
+                c.moveTo(0, 0);
+                c.bezierCurveTo(-0.36, -0.35, -0.28, -0.75, 0, -1);
+                c.bezierCurveTo(0.28, -0.75, 0.36, -0.35, 0, 0);
+                c.fill();
+                c.clip();
+                c.strokeStyle = 'rgba(190, 230, 190, 0.35)';
+                c.lineWidth = 0.015;
+                c.beginPath();
+                c.moveTo(0, 0);
+                c.lineTo(0, -0.95);
+                for (let y = 0.4; y < 0.85; y += 0.14) {
+                    c.moveTo(0, -y); c.lineTo(-0.17, -y - 0.1);
+                    c.moveTo(0, -y); c.lineTo(0.17, -y - 0.1);
+                }
+                c.stroke();
+            }
+            
+            function setupFlower() {
+                const box = flowerContainer.clientWidth;
+                fDpr = Math.min(window.devicePixelRatio || 1, 2);
+                fSize = box * 1.6;
+                fRadius = box * 0.62;
+                flowerCanvas.width = flowerCanvas.height = Math.round(fSize * fDpr);
+                sprites = LAYERS.map(l => makeSprite(l.open * fRadius * fDpr, drawPetal(l.c)));
+                leafSprite = makeSprite(fRadius * fDpr, drawLeaf);
+            }
+            
+            const clamp01 = v => Math.max(0, Math.min(1, v));
+            const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            // تفتّح ناعم مع ارتداد بسيط في النهاية
+            const easeOpen = t => easeInOut(t) + Math.sin(t * Math.PI) * t * t * 0.09;
+            
+            function stamp(sprite, angle, len, width) {
+                fctx.save();
+                fctx.rotate(angle);
+                const w = sprite.k * width, h = sprite.k * len;
+                fctx.drawImage(sprite.cv, -w / 2, -h * 0.86, w, h);
+                fctx.restore();
+            }
+            
+            function drawFlower(now) {
+                const el = bloomed ? (reduceMotion ? TOTAL : now - openedAt) : 0;
+                const breathe = reduceMotion ? 0 : Math.sin(now * 0.0022);
+                // انكماشة خفيفة قبل التفتّح
+                const squeeze = bloomed ? 1 - 0.09 * Math.sin(clamp01(el / (SQUEEZE * 1.6)) * Math.PI) : 1 + breathe * 0.025;
+                const all = clamp01((el - SQUEEZE) / (TOTAL - SQUEEZE));
+                const R = fRadius * squeeze;
+                
+                fctx.setTransform(fDpr, 0, 0, fDpr, 0, 0);
+                fctx.clearRect(0, 0, fSize, fSize);
+                fctx.translate(fSize / 2, fSize / 2);
+                fctx.rotate((bloomed ? easeInOut(all) * 0.22 : 0) + (reduceMotion ? 0 : Math.sin(now * 0.0009) * 0.025));
+                
+                // الأوراق الخضراء
+                const leaf = easeOpen(clamp01((el - SQUEEZE - 250) / 1500));
+                for (let i = 0; i < 5; i++) {
+                    const len = R * (0.50 + 0.76 * leaf);
+                    stamp(leafSprite, i * Math.PI * 2 / 5 + 0.35, len, len * (0.75 + 0.25 * leaf));
+                }
+                
+                LAYERS.forEach((l, i) => {
+                    const t = easeOpen(clamp01((el - SQUEEZE - i * STAGGER) / UNFOLD));
+                    const pulse = bloomed ? 1 + breathe * 0.008 * all : 1;
+                    const len = R * (l.bud + (l.open - l.bud) * t) * pulse;
+                    const width = len * (1.45 - 0.22 * t);          // البرعم ملفوف، ثم ينفرد
+                    const twist = (1 - t) * (0.8 + i * 0.45);        // يدور وهو يتفتّح
+                    for (let k = 0; k < l.n; k++) {
+                        stamp(sprites[i], k * Math.PI * 2 / l.n + i * 0.47 + twist, len, width);
+                    }
+                });
+                
+                // قلب ذهبي يلمع بعد التفتّح
+                const heart = clamp01((all - 0.55) / 0.45);
+                if (heart > 0) {
+                    const hr = R * 0.2;
+                    const g = fctx.createRadialGradient(0, 0, 0, 0, 0, hr);
+                    g.addColorStop(0, `rgba(255, 226, 140, ${0.85 * heart})`);
+                    g.addColorStop(0.35, `rgba(212, 175, 55, ${0.4 * heart})`);
+                    g.addColorStop(1, 'rgba(212, 175, 55, 0)');
+                    fctx.fillStyle = g;
+                    fctx.fillRect(-hr, -hr, hr * 2, hr * 2);
+                }
+                
+                const glow = bloomed ? 0.35 + 0.65 * Math.sin(all * Math.PI * 0.75) : 0.4 + breathe * 0.12;
+                flowerGlow.style.opacity = glow.toFixed(3);
+                flowerGlow.style.transform = `scale(${(0.8 + 0.6 * all).toFixed(3)})`;
+            }
+            
+            let animationFrame;
+            function flowerLoop(now) {
+                if (flowerVisible) drawFlower(now);
+                animationFrame = requestAnimationFrame(flowerLoop);
+            }
+            
+            function flowerPoint() {
+                const r = flowerContainer.getBoundingClientRect();
+                return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+            }
+            
+            function fireConfetti() {
+                if (typeof confetti !== 'function' || reduceMotion) return;
+                const p = flowerPoint();
+                confetti({
+                    particleCount: window.innerWidth < 640 ? 90 : 160,
+                    spread: 110,
+                    startVelocity: 32,
+                    gravity: 0.7,
+                    origin: { x: p.x / window.innerWidth, y: p.y / window.innerHeight },
+                    colors: ['#D4AF37', '#FF4D6D', '#F5E6E8', '#FFD700', '#FF69B4']
+                });
+            }
+            
+            function showMessage() {
+                revealedMessage.classList.remove('hidden');
+                revealedMessage.style.opacity = '0';
+                revealedMessage.style.transform = 'translateY(30px)';
+                revealedMessage.getBoundingClientRect();
+                revealedMessage.style.transition = 'opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1)';
+                revealedMessage.style.opacity = '1';
+                revealedMessage.style.transform = 'translateY(0)';
+                revealedMessage.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+            }
+            
+            function bloom() {
+                if (bloomed) {
+                    // ضغطة ثانية: بتلات إضافية تتساقط
+                    if (performance.now() - openedAt > TOTAL) dropPetals(14);
+                    return;
+                }
+                bloomed = true;
+                openedAt = performance.now();
+                flowerHint.style.opacity = '0';
+                if (navigator.vibrate) navigator.vibrate(40);
+                
+                const speed = reduceMotion ? 0 : 1;
+                setTimeout(() => { const p = flowerPoint(); triggerParticleBurst(p.x, p.y); }, 900 * speed);
+                setTimeout(() => { fireConfetti(); dropPetals(26); }, 2100 * speed);
+                setTimeout(showMessage, 2700 * speed);
+            }
+            
+            flowerContainer.addEventListener('click', bloom);
+            flowerContainer.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bloom(); }
+            });
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(es => { flowerVisible = es[es.length - 1].isIntersecting; }, { rootMargin: '100px' }).observe(flowerContainer);
+            }
+            
+            setupFlower();
+            animationFrame = requestAnimationFrame(flowerLoop);
+            
+            // ============ Parallax Scroll Effect (Mobile smooth) ============
+            const heroSection = document.getElementById('hero');
+            if (heroSection) {
+                let ticking = false;
+                window.addEventListener('scroll', () => {
+                    if (!ticking) {
+                        requestAnimationFrame(() => {
+                            const scrolled = window.scrollY;
+                            const heroContent = heroSection.querySelector('.relative.z-10');
+                            if (heroContent && scrolled < window.innerHeight) {
+                                const translateY = Math.min(scrolled * 0.35, 150);
+                                heroContent.style.transform = `translateY(${translateY}px)`;
+                                heroContent.style.opacity = Math.max(0, 1 - scrolled / 550);
+                            }
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                });
+            }
+            
+            // ============ Optimize performance for mobile ============
+            // Debounced resize handler
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => {
+                    resizeCanvas();
+                    initAmbientParticles();
+                    setupFlower();
+                }, 150);
+            });
+            
+            // ============ Initialize everything ============
+            resizeCanvas();
+            initAmbientParticles();
+            animateParticles();
+            
+            // Clean up on page unload
+            window.addEventListener('beforeunload', () => {
+                if (animationId) cancelAnimationFrame(animationId);
+                if (animationFrame) cancelAnimationFrame(animationFrame);
+            });
+            
+            console.log('🎂 صفحة عيد ميلاد روز - نسخة محسنة للجوال 🌹');
+        })();
+    </script>
+    
+    <!-- Load canvas-confetti from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+</body>
+</html>
